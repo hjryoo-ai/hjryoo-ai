@@ -55,6 +55,7 @@ Rather than treating AI-generated code as a finished solution, I review its alig
 | 프로젝트 / Project | 핵심 설계 주제 / Engineering Focus |
 |---|---|
 | [ga-commission-engine](https://github.com/hjryoo-ai/ga-commission-engine) | **수수료 정책의 데이터 모델링과 정산 처리**<br>복잡한 수수료 규칙을 데이터로 정의하고 계산·지급·환수·정산 흐름을 관리하는 엔진.<br><br>**Data-driven commission processing**<br>Models complex commission policies as data and manages calculation, payment, clawback, and settlement workflows. |
+| [ga-commission-copilot](https://github.com/hjryoo-ai/ga-commission-copilot) | **근거 검증이 있는 수수료 설명**<br>가상 명세·규정으로 수수료 질문에 답하고, 금액과 인용을 대조합니다. 질문 평가와 답변 재현 기록을 제공합니다.<br><br>**Evidence-checked commission explanations**<br>Answers commission questions from synthetic statements and fictional policies, checks amounts and citations, and records evaluations and answer replays. |
 | [paycore-kr-payment-platform](https://github.com/hjryoo-ai/paycore-kr-payment-platform) | **비동기 결제 처리와 거래 정합성**<br>메시지 기반 처리 환경에서 트랜잭션 일관성, 멱등성, 중복 처리 방지를 다루는 결제 플랫폼.<br><br>**Asynchronous payment processing and transaction integrity**<br>Explores transaction consistency, idempotency, and duplicate-processing prevention in message-driven payment workflows. |
 | [borderless-remittance](https://github.com/hjryoo-ai/borderless-remittance) | **복식부기 원장과 송금 상태 관리**<br>복식부기 원장, 명시적 상태 전이, 멱등 지급 및 환불 흐름을 중심으로 설계한 해외 송금 플랫폼.<br><br>**Double-entry ledger and remittance lifecycle**<br>A cross-border remittance platform centered on double-entry accounting, explicit state transitions, idempotent payouts, and refund workflows. |
 | [pdf-form-system](https://github.com/hjryoo-ai/pdf-form-system) | **메타데이터 기반 문서 생성과 회귀 검증**<br>양식 정의와 렌더링 로직을 분리하고 좌표 변환 및 픽셀 비교를 통해 PDF 출력 결과를 검증하는 시스템.<br><br>**Metadata-driven document generation and regression testing**<br>Separates form definitions from rendering logic and validates PDF output through coordinate transformations and pixel-based regression testing. |
@@ -72,6 +73,9 @@ These independent projects extend the engineering challenges I have encountered 
 | 프로젝트 / Project | 설명 / Description |
 |---|---|
 | [ga-commission-engine](https://github.com/hjryoo-ai/ga-commission-engine) | 수수료 정책을 데이터로 관리하고 계산·지급·환수·정산 흐름을 처리하는 규칙 기반 엔진.<br><br>A rule-driven engine that models commission policies as data and handles calculation, payment, clawback, and settlement workflows. |
+| [ga-commission-copilot](https://github.com/hjryoo-ai/ga-commission-copilot) | Cloudflare Workers와 D1 기반 데모. 가상 수수료 명세를 LLM이 설명하고, 별도 검증기가 금액과 인용의 근거를 확인합니다.<br><br>A Cloudflare Workers and D1 demo that explains synthetic commission statements with an LLM and verifies amounts and citations against the supplied evidence. |
+| [ga-agent-portal](https://github.com/hjryoo-ai/ga-agent-portal) | 수수료 엔진 이벤트를 재생해 테넌트별 읽기 모델을 만들고, 설계사의 명세·한도·지급 상태를 보여 주는 포털.<br><br>An agent portal that replays commission events into tenant-scoped read models for statements, limits, and payout status. |
+| [ga-ref](https://github.com/hjryoo-ai/ga-ref) | 고객·동의·연락 제한·감사 API를 구현하고, 테넌트 분리와 동의·수신거부 흐름을 MySQL 통합 테스트로 검증한 프로젝트.<br><br>A customer, consent, contact restriction, and audit API with MySQL integration tests for tenant isolation and consent and opt-out flows. |
 | [insu-hr](https://github.com/hjryoo-ai/insu-hr) | 임직원과 보험설계사의 생애주기, 상태 전이 및 시스템 간 데이터 동기화를 관리하는 통합 HR 시스템.<br><br>A unified HR system managing employee and insurance agent lifecycles, state transitions, and cross-system data synchronization. |
 | [ga-disclosure](https://github.com/hjryoo-ai/ga-disclosure) | 보험 상품 비교·설명 확인서의 유효성 검증부터 전자서명, 불변 보관까지 관리하는 문서 워크플로.<br><br>A document workflow for insurance product comparison disclosures, covering validation, electronic signing, and immutable retention. |
 | [insu-private](https://github.com/hjryoo-ai/insu-private) | 개인정보 암호화·토큰화, 정책 기반 마스킹 및 접근·처리 감사 이력을 관리하는 데이터 보호 시스템.<br><br>A personal-data protection system supporting encryption, tokenization, policy-based masking, and audit trails for data access and processing. |
@@ -94,6 +98,13 @@ These independent projects extend the engineering challenges I have encountered 
 | [multi-guest-live](https://github.com/hjryoo-ai/multi-guest-live) | LiveKit 기반 다자간 라이브 스트리밍에서 호스트·게스트·시청자의 세션 생애주기와 역할별 접근 권한을 관리하는 시스템.<br><br>A LiveKit-based multi-party streaming system managing session lifecycles and role-based access for hosts, guests, and viewers. |
 | [internal-messenger](https://github.com/hjryoo-ai/internal-messenger) | 실시간 메시징, 메시지 보존·내보내기 및 WebRTC 음성 통화를 지원하는 사내 커뮤니케이션 시스템.<br><br>An internal communication platform supporting real-time messaging, message retention and export, and WebRTC-based voice calls. |
 | [shardgate](https://github.com/hjryoo-ai/shardgate) | 샤드 기반 가상 대기열에서 부하 분산, 봇 탐지·격리 및 트래픽 처리 성능을 실험하는 시스템.<br><br>A sharded virtual waiting-room system for exploring load distribution, bot detection and isolation, and traffic-handling performance. |
+
+### 개발 도구 및 알림 자동화 / Developer Tools & Notification Automation
+
+| 프로젝트 / Project | 설명 / Description |
+|---|---|
+| [session-manager](https://github.com/hjryoo-ai/session-manager) | Claude Code 세션에 메모와 별칭을 붙이고 백업을 관리하는 Python CLI.<br><br>A Python CLI for annotating, aliasing, and backing up Claude Code sessions. |
+| [space-forecast](https://github.com/hjryoo-ai/space-forecast) | 우주기상과 지역 날씨를 주기적으로 수집하고, Telegram 알림을 큐와 재시도로 처리하는 프로젝트.<br><br>A service that ingests space and local weather data on a schedule and delivers Telegram alerts through queues with retries. |
 
 ---
 
